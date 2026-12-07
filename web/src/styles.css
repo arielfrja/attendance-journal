@@ -1,0 +1,152 @@
+@import './styles/components.css';
+
+html,
+body {
+  height: 100%;
+}
+
+/* One font for the whole app. Rubik is self-hosted (@fontsource/rubik, loaded
+   from angular.json) — never the Google Fonts CDN. The --mat-sys-*-font
+   overrides replace Material's built-in "Roboto" so Material components use
+   the same font as the rest of the page. */
+html {
+  --app-font: Rubik, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mat-sys-display-large-font: var(--app-font);
+  --mat-sys-display-medium-font: var(--app-font);
+  --mat-sys-display-small-font: var(--app-font);
+  --mat-sys-headline-large-font: var(--app-font);
+  --mat-sys-headline-medium-font: var(--app-font);
+  --mat-sys-headline-small-font: var(--app-font);
+  --mat-sys-title-large-font: var(--app-font);
+  --mat-sys-title-medium-font: var(--app-font);
+  --mat-sys-title-small-font: var(--app-font);
+  --mat-sys-body-large-font: var(--app-font);
+  --mat-sys-body-medium-font: var(--app-font);
+  --mat-sys-body-small-font: var(--app-font);
+  --mat-sys-label-large-font: var(--app-font);
+  --mat-sys-label-medium-font: var(--app-font);
+  --mat-sys-label-small-font: var(--app-font);
+}
+
+body {
+  margin: 0;
+  direction: rtl;
+  font-family: var(--app-font);
+  background: #fdfcff;
+  color: #1d1b20;
+  padding-bottom: 104px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.mat-icon,
+.material-symbols-outlined {
+  vertical-align: middle;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.appbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fdfcff;
+  border-bottom: 1px solid #e1e2ec;
+  padding: 12px 16px;
+}
+
+.appbar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.appbar h1 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.identity-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.identity-row > * {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 14px 14px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hint {
+  font-size: 12.5px;
+  color: #49454f;
+}
+
+.empty {
+  text-align: center;
+  padding: 28px 16px;
+  color: #555;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.empty mat-icon {
+  font-size: 44px;
+  height: 44px;
+  width: 44px;
+}
+
+.greet {
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  padding: 8px 4px;
+}
+
+.bottombar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 20;
+  background: #f3edf7;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bottombar .grow {
+  flex: 1;
+  min-width: 0;
+}
+
+#progress {
+  font-size: 13px;
+  color: #49454f;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 640px) {
+  .identity-row {
+    flex-direction: column;
+  }
+}

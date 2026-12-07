@@ -1,0 +1,44 @@
+# clasp — local project link (scriptId is per-environment, never commit)
+.clasp.json
+
+# Local tooling / OS
+node_modules/
+dist/
+.angular/
+out-tsc/
+.env*.local
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# Internal working docs (may contain real names/data) — do not publish
+מסמך אפיון מערכת יומן דיווח פעילות מדריכים.md
+
+# Local-only deployment notes: real URLs, emails, project/team ids
+memory/local/
+
+ses_*.json
+
+# Angular workspace local artifacts
+web/.angular/
+web/dist/
+
+# LLM wiki knowledge base (tool-generated)
+.llm-wiki/
+
+# Secrets / credentials - never commit
+.env
+.env.*
+!**/.env.example
+*.pem
+*.key
+service-account*.json
+credentials*.json
+.clasprc.json
+.vercel/
+web/.vercel/
+
+# Agent worktrees / session artifacts (may contain tool output, tokens, data)
+.kilo/
+opencode*.json

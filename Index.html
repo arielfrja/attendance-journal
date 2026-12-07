@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<base target="_top">
+<title>יומן דיווח פעילות מדריכים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<script type="importmap">{ "imports": { "@material/web/": "https://esm.run/@material/web/" } }</script>
+<script type="module">
+import '@material/web/all.js';
+import {styles as typescaleStyles} from '@material/web/typography/md-typescale-styles.js';
+document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
+</script>
+<style>
+:root{
+  --md-sys-color-primary:#0061a4;
+  --md-sys-color-surface:#fdfcff;
+  --md-sys-color-error:#ba1a1a;
+  --md-ref-typeface-plain:Rubik,system-ui,sans-serif;
+  --md-ref-typeface-brand:Rubik,system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Rubik,system-ui,sans-serif;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);padding-bottom:104px}
+header.appbar{position:sticky;top:0;z-index:10;background:var(--md-sys-color-surface);padding:14px 16px 12px;border-bottom:1px solid var(--md-sys-color-surface-variant)}
+.appbar h1{font-size:20px;margin:0 0 10px;font-weight:700}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.row md-outlined-select{flex:1.2;min-width:140px}
+.row .dp-wrap{flex:1;min-width:130px}
+.row .acb-wrap{flex:1.4;min-width:170px}
+.row #dayTopic{flex:1.4;min-width:170px}
+@media (max-width:640px){
+  .appbar .row{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+  .appbar .row>md-outlined-select,.appbar .row>md-outlined-text-field,.appbar .row>.dp-wrap,.appbar .row>.acb-wrap{width:100%;min-width:0;flex:none}
+}
+main{max-width:640px;margin:0 auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--md-sys-color-surface-container-low,#f3f1f8);border-radius:16px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.12);scroll-margin-top:190px}
+.card md-outlined-button,.card md-text-button,.card md-filled-button{scroll-margin-top:190px}
+.card.locked{opacity:.85}
+.card.locked .lockable{pointer-events:none}
+.card.locked .locked-actions{pointer-events:auto}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
+.card-title{font-size:15.5px;font-weight:600;line-height:1.4}
+.pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap}
+.pill.plan{background:var(--md-sys-color-primary-container,#d1e4ff);color:var(--md-sys-color-on-primary-container,#001d36)}
+.pill.done{background:#d3f8cf;color:#0d3900}
+.pill.edited{background:#ffeec4;color:#5a4300}
+.pill.adhoc{background:var(--md-sys-color-tertiary-container,#cdeeda);color:var(--md-sys-color-on-tertiary-container,#042100)}
+.pill.cover{background:#ffe0e9;color:#5c1136}
+.q{font-size:14.5px;font-weight:500;margin:10px 0 8px}
+.yn-row{display:flex;gap:10px}
+.yn-row md-outlined-button,.yn-row md-filled-button{flex:1}
+md-filled-button.yn-yes-picked{--md-filled-button-container-color:#d3f8cf;--md-filled-button-label-text-color:#0d3900;--md-filled-button-hover-state-layer-opacity:0;font-weight:700}
+md-filled-button.yn-no-picked{--md-filled-button-container-color:#ffdad6;--md-filled-button-label-text-color:#410002;--md-filled-button-hover-state-layer-opacity:0;font-weight:700}
+.field-gap{margin-top:12px}
+details.override{margin-top:12px;border-top:1px dashed var(--md-sys-color-outline-variant,#c4c6d0);padding-top:8px}
+details.override summary{cursor:pointer;font-size:13.5px;color:var(--md-sys-color-primary);font-weight:600;list-style:none;display:flex;align-items:center;gap:4px}
+details.override summary::-webkit-details-marker{display:none}
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.locked-summary{font-size:14px;margin:6px 0}
+.locked-actions{display:flex;justify-content:flex-end;margin-top:6px}
+#addAdhoc{width:100%}
+.bottombar{position:fixed;bottom:0;right:0;left:0;background:var(--md-sys-color-surface-container,#f3edf7);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;z-index:20}
+.bottombar .grow{flex:1;min-width:0}
+#progress{font-size:13px;color:var(--md-sys-color-on-surface-variant,#49454f);white-space:nowrap}
+.empty{text-align:center;padding:36px 16px;color:var(--md-sys-color-on-surface-variant,#49454f)}
+.empty .material-symbols-outlined{font-size:48px}
+#snackbar{position:fixed;bottom:96px;right:50%;transform:translateX(50%);background:var(--md-sys-color-inverse-surface,#313033);color:var(--md-sys-color-inverse-on-surface,#f4eff4);padding:12px 18px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;z-index:50;max-width:90vw;text-align:center;pointer-events:none}
+#snackbar.show{opacity:1}
+#loading{text-align:center;padding:30px;color:#555;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hint{font-size:12.5px;color:var(--md-sys-color-on-surface-variant,#49454f)}
+/* Combobox autocomplete (vanilla M3 — md has no autocomplete component) */
+.acb-wrap{position:relative;min-width:0}
+.acb-wrap>md-outlined-text-field,.dp-wrap>md-outlined-text-field{width:100%}
+.acb-panel{position:absolute;top:calc(100% + 2px);right:0;left:0;z-index:40;background:var(--md-sys-color-surface-container-high,#ece6f0);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.22);max-height:228px;overflow:auto;padding:4px;display:none}
+.acb-open .acb-panel{display:block}
+.acb-row{padding:10px 12px;font-size:14.5px;border-radius:8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acb-row:hover{background:rgba(0,0,0,.07)}
+.acb-row.acb-act{background:rgba(0,0,0,.12)}
+.acb-hl{color:var(--md-sys-color-primary,#0061a4);font-weight:700}
+.acb-none{padding:10px 12px;font-size:13px;color:var(--md-sys-color-on-surface-variant,#49454f);cursor:default}
+.acb-arrow{transition:transform .18s;cursor:pointer}
+.acb-arrow.acb-rot{transform:rotate(180deg)}
+/* Date-picker popup (vanilla, modeled on the Angular Material datepicker) */
+.dp-wrap{position:relative;flex:1;min-width:130px}
+.dp{position:absolute;top:calc(100% + 6px);right:0;z-index:60;width:296px;max-height:min(470px,calc(100vh - 200px));overflow:auto;background:var(--md-sys-color-surface-container,#f3edf7);border-radius:16px;box-shadow:0 6px 22px rgba(0,0,0,.28);padding:8px 12px 12px;display:none;color:var(--md-sys-color-on-surface,#1d1b20)}
+.dp-open .dp{display:block}
+.dp-head{display:flex;align-items:center;gap:4px;justify-content:space-between;margin-bottom:2px}
+.dp-titles{display:flex;gap:4px;flex:1;justify-content:center}
+.dp-title{display:flex;align-items:center;gap:2px;background:none;border:0;font:inherit;font-weight:600;font-size:14px;padding:5px 8px;border-radius:8px;cursor:pointer;color:inherit;white-space:nowrap}
+.dp-title:hover{background:rgba(0,0,0,.06)}
+.dp-title .material-symbols-outlined{font-size:18px}
+.dp-yrange{font-size:14px;font-weight:600;padding:5px 8px;color:var(--md-sys-color-on-surface-variant,#49454f)}
+.dp-nav{background:none;border:0;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--md-sys-color-on-surface-variant,#49454f);flex:none}
+.dp-nav:hover{background:rgba(0,0,0,.06)}
+.dp-nav[disabled]{opacity:.3;cursor:default}
+.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:6px}
+.dp-wd{text-align:center;font-size:11.5px;font-weight:600;color:var(--md-sys-color-on-surface-variant,#49454f);padding:4px 0}
+.dp-day{background:none;border:0;font:inherit;font-size:13.5px;height:38px;border-radius:50%;cursor:pointer;color:inherit}
+.dp-day:hover{background:rgba(0,0,0,.08)}
+.dp-day[disabled]{opacity:.3;cursor:default}
+.dp-day.dp-muted{opacity:.25;pointer-events:none}
+.dp-day.dp-sel{background:var(--md-sys-color-primary,#0061a4);color:#fff;font-weight:700}
+.dp-day.dp-focus:not(.dp-sel){box-shadow:inset 0 0 0 2px rgba(0,97,164,.75)}
+.dp-day.dp-today:not(.dp-sel):not(.dp-focus){box-shadow:inset 0 0 0 1.5px var(--md-sys-color-primary,#0061a4)}
+.dp-mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.dp-mon,.dp-yr{background:none;border:0;font:inherit;font-size:13.5px;padding:12px 4px;border-radius:12px;cursor:pointer;color:inherit}
+.dp-mon:hover,.dp-yr:hover{background:rgba(0,0,0,.08)}
+.dp-mon[disabled],.dp-yr[disabled]{opacity:.3;cursor:default}
+.dp-mon.dp-sel,.dp-yr.dp-sel{background:var(--md-sys-color-primary-container,#d1e4ff);color:var(--md-sys-color-on-primary-container,#001d36);font-weight:700}
+#guideLinkBar{display:none;align-items:center;gap:8px;margin-top:10px;background:var(--md-sys-color-primary-container,#d1e4ff);border-radius:12px;padding:8px 12px;font-size:13px}
+#guideLinkBar.show{display:flex}
+#guideLinkBar .link-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left;color:var(--md-sys-color-on-primary-container,#001d36)}
+#gateOverlay{position:fixed;inset:0;z-index:100;background:var(--md-sys-color-surface,#fdfcff);display:none;align-items:flex-start;justify-content:center;padding:48px 20px 20px}
+#gateOverlay.show{display:flex}
+#gateOverlay .gate-card{width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px;text-align:center}
+#gateOverlay h2{margin:0;font-size:20px}
+#gateError{display:none;font-size:13.5px;color:var(--md-sys-color-error,#ba1a1a);font-weight:600}
+#gateError.show{display:block}
+#gateForm input{width:100%;padding:12px 14px;font:inherit;font-size:16px;border:1px solid var(--md-sys-color-outline-variant,#c4c6d0);border-radius:8px;outline:none;background:transparent;color:inherit}
+#gateForm input:focus{border-color:var(--md-sys-color-primary,#0061a4)}
+#bootOverlay{position:fixed;inset:0;z-index:90;background:var(--md-sys-color-surface,#fdfcff);display:none;align-items:center;justify-content:center}
+#bootOverlay.show{display:flex}
+#bootOverlay .boot-card{display:flex;flex-direction:column;align-items:center;gap:12px;color:#555}
+.greet{display:none;font-size:18px;font-weight:700;align-items:center;min-height:40px}
+.greet.show{display:flex;flex-basis:100%}
+.material-symbols-outlined{vertical-align:middle;font-size:20px}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <h1>יומן פעילות מדריכים</h1>
+  <div class="row">
+    <md-outlined-text-field id="guideSel" label="מדריך/ה" placeholder="בחרו או הקלידו שם חדש"></md-outlined-text-field>
+    <div id="guideGreet" class="greet"></div>
+    <md-outlined-text-field id="dateInput" type="date" label="תאריך דיווח" supporting-text=""></md-outlined-text-field>
+    <md-outlined-text-field id="dayTopic" label="נושא היום (אופציונלי)" supporting-text="אם מולא — יחול על כל הפעילויות"></md-outlined-text-field>
+    <md-outlined-text-field id="dayActualGuide" label="בוצע בפועל ע״י (מנהל)" supporting-text="מחליף לכל המשבצות — קיים או חד-פעמי" style="display:none"></md-outlined-text-field>
+  </div>
+  <div id="guideLinkBar">
+    <span class="material-symbols-outlined">link</span>
+    <span class="link-text" id="guideLinkText"></span>
+    <md-icon-button id="copyGuideLinkBtn" type="button" aria-label="העתקת הקישור"><md-icon><span class="material-symbols-outlined">content_copy</span></md-icon></md-icon-button>
+  </div>
+</header>
+
+<main>
+  <div id="loading"><md-circular-progress indeterminate></md-circular-progress><div>טוען נתונים…</div></div>
+  <div id="cards" style="display:none;flex-direction:column;gap:12px"></div>
+  <div id="emptyState" class="empty" style="display:none">
+    <span class="material-symbols-outlined">event_busy</span>
+    <p><b>אין פעילויות מתוכננות ליום זה</b></p>
+    <p class="hint">ניתן להוסיף פעילות לא מתוכננת במידה והתקיימה פעילות.</p>
+  </div>
+  <div id="noGuideState" class="empty" style="display:none">
+    <span class="material-symbols-outlined">person_search</span>
+    <p><b>יש לבחור מדריך</b></p>
+    <p class="hint">בחרו מדריך ותאריך דיווח כדי להציג את הפעילויות.</p>
+  </div>
+  <md-outlined-button id="addAdhoc" type="button" style="display:none"><md-icon slot="icon"><span class="material-symbols-outlined">add</span></md-icon>הוסף פעילות לא מתוכננת</md-outlined-button>
+
+  <div id="exportPanel" class="card" style="display:none">
+    <div class="card-title">ייצוא חודשי למערכת</div>
+    <div class="row">
+      <md-outlined-select id="expMonth" label="חודש"></md-outlined-select>
+      <md-outlined-select id="expYear" label="שנה"></md-outlined-select>
+    </div>
+    <div class="yn-row" style="margin-top:12px">
+      <md-filled-button id="expBuildBtn" type="button">בנה גליון לחודש</md-filled-button>
+      <md-outlined-button id="expXlsxBtn" type="button">הורד XLSX</md-outlined-button>
+    </div>
+    <div id="expResult" class="hint" style="margin-top:8px"></div>
+  </div>
+</main>
+
+<div class="bottombar">
+  <div class="grow">
+    <div id="progress">הושלמו 0 מתוך 0</div>
+    <md-linear-progress id="progressBar" value="0"></md-linear-progress>
+  </div>
+  <md-filled-button id="saveBtn" type="button" disabled>שמור את כל הדיווח</md-filled-button>
+</div>
+
+<div id="snackbar"></div>
+
+<md-dialog id="deleteDialog">
+  <div slot="headline">למחוק את הדיווח?</div>
+  <div slot="content" id="deleteDialogText"></div>
+  <div slot="actions">
+    <md-text-button id="cancelDeleteBtn" type="button">ביטול</md-text-button>
+    <md-text-button id="confirmDeleteBtn" type="button" style="--md-text-button-label-text-color:var(--md-sys-color-error,#ba1a1a)">מחיקה</md-text-button>
+  </div>
+</md-dialog>
+
+<md-dialog id="exportConfirmDialog">
+  <div slot="headline">הגליון קיים</div>
+  <div slot="content" id="exportConfirmText"></div>
+  <div slot="actions">
+    <md-text-button id="cancelExportBtn" type="button">ביטול</md-text-button>
+    <md-text-button id="confirmExportBtn" type="button">החלף תוכן</md-text-button>
+  </div>
+</md-dialog>
+
+<div id="gateOverlay">
+  <!-- Real <form> + native password input: lets the browser's password manager
+       offer "Save password?" and autofill it on future visits. -->
+  <form id="gateForm" class="gate-card" autocomplete="on">
+    <span class="material-symbols-outlined" style="font-size:48px">lock</span>
+    <h2>יומן פעילות מדריכים</h2>
+    <p class="hint">הזינו סיסמה כדי להמשיך</p>
+    <input id="gateInput" type="password" placeholder="סיסמה" autocomplete="current-password" aria-label="סיסמה" />
+    <div id="gateError">סיסמה שגויה, נסו שוב</div>
+    <md-filled-button id="gateBtn" type="submit">כניסה</md-filled-button>
+  </form>
+</div>
+
+<div id="bootOverlay">
+  <div class="boot-card">
+    <md-circular-progress indeterminate></md-circular-progress>
+    <div>טוען נתונים…</div>
+  </div>
+</div>
+
+<script>
+/* Server-injected (doGet template). Falls back to URL params when opened directly.
+   NOTE: these two lines must use force-print scriptlets (with the bang),
+   not standard printing scriptlets — standard ones HTML-escape quotes,
+   which would turn "" into the 2-char string '""' (truthy!) and silently
+   disable the password gate below. (Keep bang syntax out of comments too.) */
+var INIT_GUIDE = <?!= JSON.stringify(INIT_GUIDE || '') ?>;
+var INIT_DATE = <?!= JSON.stringify(INIT_DATE || '') ?>;
+
+/* Shared gate password for the no-guide entry (personal ?g= links bypass it).
+   To change it later, edit this value and redeploy — nothing else needed. */
+/* Injected from Script Properties via doGet (JSON literal) — not stored in the repo */
+var GATE_PASSWORD = <?!= GATE_PASSWORD ?>;
+var GATE_CONFIGURED = <?!= GATE_CONFIGURED ?>;
+
+var UI_MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+var pendingExport_ = null;
+
+var state = {
+  guides: [], schools: [], topics: [],
+  limits: { min: '', max: '', today: '' },
+  execUrl: '',
+  isAdmin: false,
+  dateTextMode: false,
+  guide: '', date: '',
+  dayTopic: '', dayActualGuide: '', recentTopics: [],
+  cards: []  // {key,status,tag,isAdhoc,isCover,owner,base,actual,held,topic,actualGuide,rowNumber,unlocked}
+};
+
+var $ = function(id){ return document.getElementById(id); };
+
+function toast(msg, ms){
+  var el = $('snackbar'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(el._t); el._t = setTimeout(function(){ el.classList.remove('show'); }, ms || 3200);
+}
+
+function run(fn, args){
+  return new Promise(function(resolve, reject){
+    if (!window.google || !google.script || !google.script.run) {
+      reject(new Error('אין חיבור לשרת (google.script.run). פתחו דרך כתובת ה-Web App.'));
+      return;
+    }
+    google.script.run
+      .withSuccessHandler(resolve)
+      .withFailureHandler(function(err){ reject(err instanceof Error ? err : new Error(err && err.message || err)); })
+      [fn].apply(null, args || []);
+  });
+}
+
+function decodeB64Unicode(s){
+  try {
+    var bin = atob(s);
+    var bytes = new Uint8Array(bin.length);
+    for (var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  } catch(e){ return s; }
+}
+
+function encodeB64Unicode(s){
+  var bytes = new TextEncoder().encode(s);
+  var bin = '';
+  for (var i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+function fmtDateHebrew(ymd){
+  try {
+    var p = ymd.split('-');
+    var d = new Date(Number(p[0]), Number(p[1])-1, Number(p[2]));
+    var days = ['יום ראשון','יום שני','יום שלישי','יום רביעי','יום חמישי','יום שישי','יום שבת'];
+    return days[d.getDay()] + ', ' + d.toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'});
+  } catch(e){ return ymd; }
+}
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* Desktop date entry: native date inputs commit partial keystrokes
+   (typing "1" becomes "01" + auto-jump), so on non-touch devices the
+   field becomes a plain dd/mm/yyyy text input. Touch keeps native picker. */
+function isTouchDevice_(){
+  try {
+    return (window.matchMedia && matchMedia('(pointer: coarse)').matches) || ('ontouchstart' in window);
+  } catch(e){ return false; }
+}
+function fmtDateInput_(ymd){
+  var p = String(ymd || '').split('-');
+  return (p.length === 3 && p[0].length === 4) ? (p[2] + '/' + p[1] + '/' + p[0]) : String(ymd || '');
+}
+function parseDateInput_(s){
+  s = String(s == null ? '' : s).trim();
+  var y, mo, d, m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
+  if (m) { d = Number(m[1]); mo = Number(m[2]); y = Number(m[3]); }
+  else {
+    var m2 = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (!m2) return '';
+    y = Number(m2[1]); mo = Number(m2[2]); d = Number(m2[3]);
+  }
+  if (!(mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return '';
+  var dt = new Date(y, mo - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return '';
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  return y + '-' + pad(mo) + '-' + pad(d);
+}
+function setDateField_(v){
+  var di = $('dateInput');
+  di.value = state.dateTextMode ? fmtDateInput_(v) : v;
+}
+/* Single commit point for the date field (Enter/blur only — never mid-typing) */
+function applyDateField_(){
+  var di = $('dateInput');
+  var raw = di.value;
+  var v = state.dateTextMode ? parseDateInput_(raw) : String(raw || '');
+  if (!v || !/^\d{4}-\d{2}-\d{2}$/.test(v)) {
+    toast('תאריך לא תקין — הקלידו בפורמט dd/mm/yyyy');
+    setDateField_(state.date);
+    return;
+  }
+  if (state.limits.min && v < state.limits.min) v = state.limits.min;
+  if (state.limits.max && v > state.limits.max) { v = state.limits.max; toast('לא ניתן לדווח על תאריך עתידי'); }
+  if (v !== state.date) { state.dayTopic = ''; $('dayTopic').value = ''; }
+  state.date = v; setDateField_(v); updateDateLabel(); loadDay();
+}
+
+function mdOption(value, label, selected){
+  var o = document.createElement('md-select-option');
+  o.setAttribute('value', value);
+  if (selected) o.setAttribute('selected', '');
+  var h = document.createElement('div');
+  h.setAttribute('slot', 'headline');
+  h.textContent = label;
+  o.appendChild(h);
+  return o;
+}
+
+/* ---------- Combobox autocomplete (vanilla M3, stacked on md field) ----------
+   Material Web has no autocomplete component yet, so this builds one around
+   any md field: filter-as-you-type panel, keyboard navigation and a trailing
+   chevron. Free text is ALWAYS accepted — the panel is a helper, not a rule
+   (a lecture typed outside the catalog is saved exactly as typed).           */
+var ACB_INST = [];
+(function(){
+  if (window.__dpDocWired) return;
+  window.__dpDocWired = true;
+  document.addEventListener('pointerdown', function(ev){
+    for (var i = ACB_INST.length - 1; i >= 0; i--) {
+      var inst = ACB_INST[i];
+      if (!document.contains(inst.root)) { ACB_INST.splice(i, 1); continue; }
+      if (!inst.root.contains(ev.target)) inst.hide();
+    }
+  }, true);
+})();
+
+function acbHighlight_(txt, q){
+  txt = String(txt == null ? '' : txt);
+  if (!q) return esc(txt);
+  var idx = txt.toLowerCase().indexOf(q);
+  if (idx === -1) return esc(txt);
+  return esc(txt.slice(0, idx)) + '<b class="acb-hl">' + esc(txt.slice(idx, idx + q.length)) + '</b>' + esc(txt.slice(idx + q.length));
+}
+
+function wireAutocomplete_(field, items, onPick){
+  var wrap = document.createElement('div');
+  wrap.className = 'acb-wrap';
+  field.parentNode.insertBefore(wrap, field);
+  wrap.appendChild(field);
+  var panel = document.createElement('div');
+  panel.className = 'acb-panel';
+  panel.setAttribute('role', 'listbox');
+  wrap.appendChild(panel);
+  field.setAttribute('aria-haspopup', 'listbox');
+  field.setAttribute('aria-expanded', 'false');
+  /* Trailing chevron opens the full list (Angular Material autocomplete affordance) */
+  var arrow = document.createElement('md-icon');
+  arrow.setAttribute('slot', 'trailing-icon');
+  arrow.className = 'acb-arrow';
+  var aspan = document.createElement('span');
+  aspan.className = 'material-symbols-outlined';
+  aspan.textContent = 'expand_more';
+  arrow.appendChild(aspan);
+  field.appendChild(arrow);
+
+  var curList = [];
+  var activeIdx = -1;
+
+  function listItems(){ return (typeof items === 'function') ? (items() || []) : items; }
+  function isOpen(){ return wrap.classList.contains('acb-open'); }
+  function norm(s){ return String(s == null ? '' : s).toLowerCase(); }
+  function hide(){
+    wrap.classList.remove('acb-open');
+    panel.innerHTML = '';
+    activeIdx = -1;
+    field.setAttribute('aria-expanded', 'false');
+    arrow.classList.remove('acb-rot');
+  }
+  function show(){
+    var src = listItems();
+    var q = norm(String(field.value || '').trim());
+    if (q) {
+      var starts = [], rest = [];
+      for (var k = 0; k < src.length; k++) {
+        var pos = norm(src[k]).indexOf(q);
+        if (pos === 0) starts.push(src[k]);
+        else if (pos > 0) rest.push(src[k]);
+      }
+      curList = starts.concat(rest);
+    } else {
+      curList = src.slice();
+    }
+    curList = curList.slice(0, 50);
+    activeIdx = -1;
+    var html = '';
+    for (var j = 0; j < curList.length; j++) {
+      html += '<div class="acb-row" role="option" tabindex="-1" aria-selected="false" data-i="' + j + '">' + acbHighlight_(curList[j], q) + '</div>';
+    }
+    if (!curList.length) {
+      /* No matches: the selection is still the typed text — say so explicitly */
+      html = '<div class="acb-none">אין התאמה — אפשר להשאיר טקסט חופשי והוא יישמר כפי שהוקלד</div>';
+    }
+    panel.innerHTML = html;
+    wrap.classList.add('acb-open');
+    arrow.classList.add('acb-rot');
+    field.setAttribute('aria-expanded', 'true');
+  }
+  function move(delta){
+    if (!curList.length) return;
+    activeIdx += delta;
+    if (activeIdx < 0) activeIdx = curList.length - 1;
+    if (activeIdx >= curList.length) activeIdx = 0;
+    var rows = panel.querySelectorAll('.acb-row');
+    for (var i = 0; i < rows.length; i++) {
+      var on = Number(rows[i].dataset.i) === activeIdx;
+      rows[i].classList.toggle('acb-act', on);
+      rows[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    var act = panel.querySelector('.acb-row.acb-act');
+    if (act && act.scrollIntoView) try { act.scrollIntoView({block: 'nearest'}); } catch (e) {}
+  }
+  function pickByIndex(idx){
+    if (idx < 0 || idx >= curList.length) return;
+    var val = curList[idx];
+    field.value = val;
+    hide();
+    field.dispatchEvent(new Event('input', {bubbles:true, composed:true}));
+    field.dispatchEvent(new Event('change', {bubbles:true, composed:true}));
+    updateProgress();
+    if (onPick) onPick(val);
+  }
+
+  /* pointerdown + preventDefault: select without blurring the field */
+  panel.addEventListener('pointerdown', function(ev){
+    var row = ev.target && ev.target.closest ? ev.target.closest('.acb-row') : null;
+    if (!row || !panel.contains(row)) return;
+    ev.preventDefault();
+    pickByIndex(Number(row.dataset.i));
+  });
+  arrow.addEventListener('click', function(ev){
+    ev.preventDefault();
+    if (isOpen()) { hide(); field.focus(); } else { show(); field.focus(); }
+  });
+
+  field.addEventListener('focusin', show);
+  field.addEventListener('input', show);
+  field.addEventListener('focusout', function(){ setTimeout(hide, 140); });
+  /* keydown from the shadow input: listen at wrap level in capture */
+  wrap.addEventListener('keydown', function(ev){
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (!isOpen()) show(); else move(ev.key === 'ArrowDown' ? 1 : -1);
+    } else if (ev.key === 'Enter') {
+      if (isOpen()) {
+        ev.preventDefault();
+        if (activeIdx >= 0) pickByIndex(activeIdx); else hide();
+      }
+    } else if (ev.key === 'Escape' && isOpen()) {
+      ev.stopPropagation();
+      hide();
+    }
+  }, true);
+
+  ACB_INST.push({ root: wrap, hide: hide });
+  return { hide: hide, refresh: show };
+}
+
+/* ---------- Date picker (vanilla, modeled on the Angular Material datepicker)
+   Popup calendar on the reporting date field: prev/next month, clickable
+   month/year titles with month-grid and year-grid views, RTL day grid with
+   Sunday first, today ring, selected fill, and date window (today-30..today)
+   enforced via disabled buttons. Desktop only — touch keeps the native picker. */
+var DP_PAD_ = function(n){ return (n < 10 ? '0' : '') + n; };
+var DP_WEEKDAYS_ = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
+
+function dpDaysInMonth_(y, m){ return new Date(y, m, 0).getDate(); }
+function dpYmd_(y, m, d){ return y + '-' + DP_PAD_(m) + '-' + DP_PAD_(d); }
+function dpClientToday_(){
+  if (state.limits && state.limits.today) return state.limits.today;
+  var n = new Date();
+  return n.getFullYear() + '-' + DP_PAD_(n.getMonth() + 1) + '-' + DP_PAD_(n.getDate());
+}
+
+function initDatePicker_(){
+  var di = $('dateInput');
+  var wrap = document.createElement('div');
+  wrap.className = 'dp-wrap';
+  di.parentNode.insertBefore(wrap, di);
+  wrap.appendChild(di);
+  var panel = document.createElement('div');
+  panel.className = 'dp';
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', 'בחירת תאריך דיווח');
+  wrap.appendChild(panel);
+
+  var min = state.limits.min || '';
+  var max = state.limits.max || '';
+  var cur = { y: 2026, m: 1 }; /* view year/month */
+  var viewMode = 'days';       /* days | months | years */
+  var draft = '';              /* keyboard-highlighted date (not committed) */
+
+  function isOpen(){ return wrap.classList.contains('dp-open'); }
+  function inRange_(ymd){
+    if (min && ymd < min) return false;
+    if (max && ymd > max) return false;
+    return true;
+  }
+  function open(){
+    var base = state.date || (state.limits && (state.limits.today || state.limits.max || state.limits.min)) || dpClientToday_();
+    var p = base.split('-');
+    cur = { y: Number(p[0]), m: Number(p[1]) || 1 };
+    viewMode = 'days';
+    draft = state.date || '';
+    renderDp_();
+    wrap.classList.add('dp-open');
+  }
+  function close(){ wrap.classList.remove('dp-open'); }
+  function commit_(ymd){
+    if (!inRange_(ymd)) return;
+    close();
+    if (ymd === state.date) return;
+    di.value = fmtDateInput_(ymd);
+    /* change drives applyDateField_ (validation, limits, day load) */
+    di.dispatchEvent(new Event('change', {bubbles:true, composed:true}));
+  }
+  function clampSeed_(){
+    var base = (state.date && inRange_(state.date)) ? state.date : (min || max || dpClientToday_());
+    if (max && base > max) base = max;
+    if (min && base < min) base = min;
+    return base;
+  }
+  function clampDir_(ymd, dir){
+    if (inRange_(ymd)) return ymd;
+    if (min && ymd < min) return dir > 0 ? '' : min;
+    if (max && ymd > max) return dir < 0 ? '' : max;
+    return '';
+  }
+
+  function headerHtml_(titles){
+    return '<div class="dp-head">' +
+      '<button type="button" class="dp-nav" data-nav="prev" aria-label="הקודם"><span class="material-symbols-outlined">chevron_right</span></button>' +
+      '<div class="dp-titles">' + titles + '</div>' +
+      '<button type="button" class="dp-nav" data-nav="next" aria-label="הבא"><span class="material-symbols-outlined">chevron_left</span></button>' +
+      '</div>';
+  }
+  function dropCaret_(){ return '<span class="material-symbols-outlined">arrow_drop_down</span>'; }
+
+  function renderDp_(){
+    if (viewMode === 'days') {
+      var wd = '';
+      for (var w = 0; w < 7; w++) wd += '<div class="dp-wd">' + DP_WEEKDAYS_[w] + '</div>';
+      var cells = '';
+      var firstDow = new Date(cur.y, cur.m - 1, 1).getDay();
+      var dim = dpDaysInMonth_(cur.y, cur.m);
+      var prevDim = dpDaysInMonth_(cur.y, cur.m === 1 ? 12 : cur.m - 1);
+      var todayYmd = dpClientToday_();
+      for (var i = 0; i < 42; i++) {
+        var dn = i - firstDow + 1;
+        var ymd, muted = false;
+        if (dn < 1) {
+          var pm = cur.m === 1 ? 12 : cur.m - 1, py = cur.m === 1 ? cur.y - 1 : cur.y;
+          ymd = dpYmd_(py, pm, prevDim + dn); muted = true;
+        } else if (dn > dim) {
+          var nm = cur.m === 12 ? 1 : cur.m + 1, ny = cur.m === 12 ? cur.y + 1 : cur.y;
+          ymd = dpYmd_(ny, nm, dn - dim); muted = true;
+        } else {
+          ymd = dpYmd_(cur.y, cur.m, dn);
+        }
+        var cls = 'dp-day';
+        if (muted) cls += ' dp-muted';
+        else if (ymd === draft) cls += ' dp-sel';
+        else if (ymd === todayYmd && inRange_(todayYmd)) cls += ' dp-today';
+        var num = Number(ymd.slice(8, 10));
+        if (muted || !inRange_(ymd)) {
+          cells += '<button type="button" class="' + cls + '" disabled tabindex="-1"' +
+            ' aria-label="' + esc(fmtDateHebrew(ymd)) + (inRange_(ymd) ? '' : ' מחוץ לחלון הדיווח') + '">' + num + '</button>';
+        } else {
+          cells += '<button type="button" class="' + cls + '" data-day="' + ymd + '"' +
+            (ymd === draft ? ' aria-current="date"' : '') +
+            ' aria-label="' + esc(fmtDateHebrew(ymd)) + '">' + num + '</button>';
+        }
+      }
+      var titles =
+        '<button type="button" class="dp-title" data-view="months">' + esc(UI_MONTHS[cur.m - 1]) + dropCaret_() + '</button>' +
+        '<button type="button" class="dp-title" data-view="years">' + cur.y + dropCaret_() + '</button>';
+      panel.innerHTML = headerHtml_(titles) + '<div class="dp-grid">' + wd + cells + '</div>';
+    } else if (viewMode === 'months') {
+      var grid = '';
+      for (var m = 1; m <= 12; m++) {
+        var ymdFirst = dpYmd_(cur.y, m, 1);
+        var ymdLast = dpYmd_(cur.y, m, dpDaysInMonth_(cur.y, m));
+        var dis = (max && ymdFirst > max) || (min && ymdLast < min);
+        grid += '<button type="button" class="dp-mon' + (dpYMStr_(draft) === cur.y + '-' + DP_PAD_(m) ? ' dp-sel' : '') +
+          '" data-mon="' + m + '"' + (dis ? ' disabled' : '') + '>' + esc(UI_MONTHS[m - 1]) + '</button>';
+      }
+      var titlesM = '<button type="button" class="dp-title" data-view="years">' + cur.y + dropCaret_() + '</button>';
+      panel.innerHTML = headerHtml_(titlesM) + '<div class="dp-mgrid">' + grid + '</div>';
+    } else {
+      var firstY = cur.y - 4;
+      var g = '';
+      for (var y = firstY; y < firstY + 12; y++) {
+        var f = y + '-01-01', l = y + '-12-31';
+        var disY = (min && l < min) || (max && f > max);
+        g += '<button type="button" class="dp-yr' + (Number(String(draft).slice(0, 4)) === y ? ' dp-sel' : '') +
+          '" data-yr="' + y + '"' + (disY ? ' disabled' : '') + '>' + y + '</button>';
+      }
+      panel.innerHTML = headerHtml_('<span class="dp-yrange">' + firstY + ' – ' + (firstY + 11) + '</span>') + '<div class="dp-mgrid">' + g + '</div>';
+    }
+  }
+  function dpYMStr_(ymd){ return String(ymd || '').slice(0, 7); }
+
+  /* Panel interactions: preventDefault keeps focus inside the field */
+  panel.addEventListener('pointerdown', function(ev){
+    var t = ev.target && ev.target.closest ? ev.target : null;
+    if (!t) return;
+    var day = t.closest('[data-day]');
+    if (day && panel.contains(day)) { ev.preventDefault(); commit_(day.getAttribute('data-day')); return; }
+    var mon = t.closest('[data-mon]');
+    if (mon && panel.contains(mon) && !mon.hasAttribute('disabled')) { ev.preventDefault(); cur.m = Number(mon.getAttribute('data-mon')); viewMode = 'days'; renderDp_(); return; }
+    var yr = t.closest('[data-yr]');
+    if (yr && panel.contains(yr) && !yr.hasAttribute('disabled')) { ev.preventDefault(); cur.y = Number(yr.getAttribute('data-yr')); cur.m = 1; viewMode = 'months'; renderDp_(); return; }
+    var viewBtn = t.closest('[data-view]');
+    if (viewBtn && panel.contains(viewBtn)) { ev.preventDefault(); viewMode = viewBtn.getAttribute('data-view'); renderDp_(); return; }
+    var nav = t.closest('[data-nav]');
+    if (nav && panel.contains(nav)) {
+      ev.preventDefault();
+      var d = nav.getAttribute('data-nav') === 'prev' ? -1 : 1;
+      if (viewMode === 'days') {
+        if (min && dpYmd_(cur.y, cur.m, 1) < min && d < 0) return;
+        if (max && dpYmd_(cur.y, cur.m, 1) > max && d > 0) return;
+        cur.m += d;
+        if (cur.m < 1) { cur.m = 12; cur.y--; }
+        if (cur.m > 12) { cur.m = 1; cur.y++; }
+      } else if (viewMode === 'months') {
+        cur.y += d;
+      } else {
+        cur.y += 12 * d;
+      }
+      renderDp_(); return;
+    }
+  });
+
+  di.addEventListener('click', function(){ if (!isOpen()) open(); });
+  di.addEventListener('focusin', function(){ if (!isOpen()) open(); });
+
+  /* Keyboard from the shadow input: capture at wrap level */
+  wrap.addEventListener('keydown', function(ev){
+    if (!isOpen()) {
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); ev.stopPropagation(); open(); }
+      return;
+    }
+    var handled = true;
+    if (ev.key === 'Escape') {
+      close();
+    } else if (viewMode === 'days') {
+      if (ev.key === 'Enter') {
+        if (!draft || !inRange_(draft)) draft = clampSeed_();
+        commit_(draft);
+      } else if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown' || ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+        if (!draft || !inRange_(draft)) draft = clampSeed_();
+        var step = ev.key === 'ArrowUp' ? -7 : (ev.key === 'ArrowDown' ? 7 : (ev.key === 'ArrowLeft' ? 1 : -1));
+        var dd = new Date(Number(draft.slice(0, 4)), Number(draft.slice(5, 7)) - 1, Number(draft.slice(8, 10)));
+        dd.setDate(dd.getDate() + step);
+        var cand = clampDir_(dpYmd_(dd.getFullYear(), dd.getMonth() + 1, dd.getDate()), step);
+        if (cand) {
+          draft = cand;
+          var gp = cand.split('-');
+          if (Number(gp[0]) !== cur.y || Number(gp[1]) !== cur.m) { cur.y = Number(gp[0]); cur.m = Number(gp[1]); }
+          renderDp_();
+        }
+      } else handled = false;
+    } else if (viewMode === 'months') {
+      if (ev.key === 'Escape' || ev.key === 'Enter') { close(); }
+      else if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown' || ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+        var mv = (ev.key === 'ArrowUp' ? -3 : (ev.key === 'ArrowDown' ? 3 : (ev.key === 'ArrowLeft' ? 1 : -1)));
+        var target = cur.m + mv;
+        if (target >= 1 && target <= 12) { cur.m = target; renderDp_(); } else handled = false;
+      } else handled = false;
+    } else handled = false;
+    if (handled) { ev.preventDefault(); ev.stopPropagation(); }
+  }, true);
+}
+
+function catalogNames(){
+  return state.topics.map(function(t){ return t.name; });
+}
+/* Per-card suggestions: session-entered topics first, then catalog */
+function cardTopicSuggestions(){
+  var names = catalogNames();
+  var out = state.recentTopics.slice();
+  for (var i = 0; i < names.length; i++) if (out.indexOf(names[i]) === -1) out.push(names[i]);
+  return out;
+}
+function dayTopicSuggestions(){
+  var names = catalogNames();
+  for (var i = 0; i < state.recentTopics.length; i++) if (names.indexOf(state.recentTopics[i]) === -1) names.push(state.recentTopics[i]);
+  return names;
+}
+function learnTopic(v){
+  v = (v || '').trim();
+  if (!v || state.recentTopics.indexOf(v) !== -1) return;
+  state.recentTopics.push(v);
+}
+/* Card topic wins; otherwise the day topic (only for held כן) */
+function effectiveTopic(c){
+  var t = (c.topic || '').trim();
+  if (t) return c.topic;
+  return (c.held === 'כן') ? state.dayTopic : '';
+}
+
+function cardLabel(c){
+  return (c.actual.start || c.base.start || '') + ' • ' + (c.actual.school || c.base.school || '') +
+    ' • כיתה ' + (c.actual.cls || c.base.cls || '');
+}
+
+var pendingDelete = 0;
+function askDelete(rowNumber, label){
+  pendingDelete = rowNumber;
+  $('deleteDialogText').textContent = 'הדיווח "' + label + '" יימחק מטבלת התשובות ולא ניתן יהיה לשחזרו.';
+  openDialog($('deleteDialog'));
+}
+function openDialog(d){
+  try { if (typeof d.show === 'function') { d.show(); return; } } catch(e){}
+  try { d.open = true; } catch(e){}
+}
+function closeDialog(d){
+  try { if (typeof d.close === 'function') { d.close(); return; } } catch(e){}
+  try { d.open = false; } catch(e){}
+}
+
+/* ---------- init ---------- */
+document.addEventListener('DOMContentLoaded', init);
+
+async function init(){
+  try {
+    await Promise.all([
+      customElements.whenDefined('md-outlined-select'),
+      customElements.whenDefined('md-outlined-text-field')
+    ]);
+  } catch(e){}
+  bindStatic();
+  var qs = new URLSearchParams(location.search);
+  var gParam = INIT_GUIDE || (qs.get('g') ? decodeB64Unicode(qs.get('g')) : '');
+  var dParam = INIT_DATE || qs.get('d') || '';
+
+  // Gate: personal guide links (?g=...) open directly (guide view);
+  // the generic password entry IS the admin view (admin = no guide param).
+  state.isAdmin = !gParam;
+  if (!gParam && !unlocked_()) {
+    $('loading').style.display = 'none';
+    if (!GATE_CONFIGURED || GATE_CONFIGURED === 'false') {
+      $('gateError').textContent = 'לא הוגדרה סיסמת מנהל — הגדירו Script Property בשם GATE_PASSWORD (ראו README)';
+      $('gateError').classList.add('show');
+    }
+    $('gateOverlay').classList.add('show');
+    return;
+  }
+
+  await boot_(gParam, dParam);
+}
+
+function unlocked_(){
+  try { return sessionStorage.getItem('journal_unlocked_v1') === '1'; } catch(e){ return false; }
+}
+
+function tryUnlock_(){
+  var v = ($('gateInput').value || '').trim();
+  if (!GATE_CONFIGURED || GATE_CONFIGURED === 'false') {
+    $('gateError').textContent = 'לא הוגדרה סיסמת מנהל — הגדירו Script Property בשם GATE_PASSWORD (ראו README)';
+    $('gateError').classList.add('show');
+    return;
+  }
+  if (v === GATE_PASSWORD) {
+    try { sessionStorage.setItem('journal_unlocked_v1', '1'); } catch(e){}
+    $('gateOverlay').classList.remove('show');
+    state.isAdmin = true;
+    var qs = new URLSearchParams(location.search);
+    boot_(INIT_GUIDE || '', INIT_DATE || qs.get('d') || '');
+  } else {
+    $('gateError').classList.add('show');
+    try { $('gateInput').focus(); $('gateInput').select(); } catch(e){}
+  }
+}
+
+/* Personal per-guide link shown at the top once a guide is chosen */
+function updateGuideLink_(){
+  var bar = $('guideLinkBar');
+  if (!state.guide || !state.execUrl) { bar.classList.remove('show'); return; }
+  $('guideLinkText').textContent = state.execUrl + '?g=' + encodeB64Unicode(state.guide);
+  bar.classList.add('show');
+}
+
+function copyGuideLink_(){
+  var t = $('guideLinkText').textContent;
+  if (!t) return;
+  function done(){ toast('הקישור הועתק'); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(done, function(){ fallbackCopy_(t); done(); });
+  } else { fallbackCopy_(t); done(); }
+}
+function fallbackCopy_(t){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+  } catch(e){}
+}
+
+/* ---------- admin monthly export ---------- */
+function expSel_(){
+  return { m: Number($('expMonth').value), y: Number($('expYear').value) };
+}
+
+function populateExportPicker_(){
+  var today = state.limits.today || '';
+  var y = Number(today.substring(0, 4)) || (new Date().getFullYear());
+  var m = Number(today.substring(5, 7)) || (new Date().getMonth() + 1);
+  var pm = m - 1, py = y;
+  if (pm === 0) { pm = 12; py = y - 1; }
+  var ms = $('expMonth'), ys = $('expYear');
+  for (var i = 1; i <= 12; i++) ms.appendChild(mdOption(String(i), UI_MONTHS[i - 1], i === pm));
+  /* No future years in the picker */
+  [y - 1, y].forEach(function(yy){ ys.appendChild(mdOption(String(yy), String(yy), yy === py)); });
+  /* md-select registers appended options asynchronously — set the default
+     one tick later so the value actually sticks */
+  setTimeout(function(){
+    try { ms.value = String(pm); ys.value = String(py); } catch (e) {}
+  }, 60);
+}
+
+/* Future months are not exportable (partial data at best) */
+function exportFuture_(m, y){
+  var t = state.limits.today || '';
+  var cy = Number(t.substring(0, 4)), cm = Number(t.substring(5, 7));
+  return (y > cy) || (y === cy && m > cm);
+}
+
+async function buildMonthTab_(){
+  var s = expSel_();
+  if (!s.m || !s.y) { toast('יש לבחור חודש ושנה'); return; }
+  if (exportFuture_(s.m, s.y)) { toast('לא ניתן לייצא חודש עתידי'); return; }
+  $('expBuildBtn').setAttribute('disabled', '');
+  try {
+    var res = await run('buildMonthExport', [s.m, s.y, false]);
+    if (res.exists) {
+      pendingExport_ = s;
+      $('exportConfirmText').textContent = 'הגליון "' + res.tabName + '" כבר קיים. להחליף את תוכנו?';
+      openDialog($('exportConfirmDialog'));
+    } else {
+      $('expResult').textContent = 'נבנה הגליון "' + res.tabName + '" — ' + res.rows + ' שורות.';
+      toast('הגליון נבנה (' + res.rows + ' שורות)');
+    }
+  } catch (err) {
+    toast('שגיאה בבניית הגליון: ' + err.message, 4500);
+  } finally {
+    $('expBuildBtn').removeAttribute('disabled');
+  }
+}
+
+async function confirmReplaceMonthTab_(){
+  closeDialog($('exportConfirmDialog'));
+  var s = pendingExport_; pendingExport_ = null;
+  if (!s) return;
+  $('expBuildBtn').setAttribute('disabled', '');
+  try {
+    var res = await run('buildMonthExport', [s.m, s.y, true]);
+    $('expResult').textContent = 'הגליון "' + res.tabName + '" הוחלף — ' + res.rows + ' שורות.';
+    toast('הגליון הוחלף (' + res.rows + ' שורות)');
+  } catch (err) {
+    toast('שגיאה בבניית הגליון: ' + err.message, 4500);
+  } finally {
+    $('expBuildBtn').removeAttribute('disabled');
+  }
+}
+
+async function downloadMonthXlsx_(){
+  var s = expSel_();
+  if (!s.m || !s.y) { toast('יש לבחור חודש ושנה'); return; }
+  if (exportFuture_(s.m, s.y)) { toast('לא ניתן לייצא חודש עתידי'); return; }
+  $('expXlsxBtn').setAttribute('disabled', '');
+  try {
+    var res = await run('exportMonthXlsx', [s.m, s.y]);
+    triggerDownload_(res.filename, res.base64);
+    $('expResult').textContent = 'הורדה קובץ "' + res.filename + '" — ' + res.rows + ' שורות.';
+    toast('הקובץ ירד (' + res.rows + ' שורות)');
+  } catch (err) {
+    toast('שגיאה בהורדה: ' + err.message, 4500);
+  } finally {
+    $('expXlsxBtn').removeAttribute('disabled');
+  }
+}
+
+function triggerDownload_(filename, b64){
+  var bin = atob(b64);
+  var bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  var blob = new Blob([bytes], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 5000);
+}
+
+async function boot_(gParam, dParam){
+  /* Blocking loader: no interaction until metadata + first day are in */
+  $('bootOverlay').classList.add('show');
+
+  try {
+    var meta = await run('getInitialMetadata');
+    state.guides = meta.guides || [];
+    state.schools = meta.schools || [];
+    state.topics = meta.topics || [];
+    state.limits = meta.limits || {};
+    /* Role window: guides = 30 days back; admin (gate) = unlimited back.
+       Chosen here so the native min/max attributes and the desktop
+       datepicker both capture the right window at init. */
+    if (state.isAdmin && meta.adminLimits) state.limits = meta.adminLimits;
+    state.execUrl = meta.execUrl || '';
+  } catch(err){
+    $('loading').innerHTML = 'שגיאה בטעינת נתונים: ' + esc(err.message) +
+      '<br><span class="hint">ודאו שהקוד נפרס כ-Web App עם הרשאות גישה לגיליון.</span>';
+    $('bootOverlay').classList.remove('show');
+    return;
+  }
+
+  // Personal guide link (?g=...): greeting instead of the guide selector.
+  // Unknown/missing guide falls back to the "choose guide" state.
+  var sel = $('guideSel');
+  var greet = $('guideGreet');
+  /* Autocomplete, not a select: suggestions from the schedule, but ANY name
+     is accepted — lets the admin create unplanned activities for a temporary
+     guide that is not in the base schedule at all. */
+  wireAutocomplete_(sel, function(){ return state.guides; });
+  /* Any non-empty ?g= is a valid guide view — including a temporary name the
+     admin just invented (its personal link must work for the temp guide). */
+  if (gParam) {
+    sel.value = gParam; state.guide = gParam;
+    var selWrap = sel.closest('.acb-wrap');
+    if (selWrap) selWrap.style.display = 'none';
+    sel.style.display = 'none';
+    greet.textContent = 'שלום ' + gParam;
+    greet.classList.add('show');
+  } else {
+    /* No auto-select: without an explicit guide param, show the "choose guide" empty state */
+    greet.classList.remove('show');
+  }
+  updateGuideLink_();
+
+  // Date limits (hard): min=today-30, max=today, no future
+  var di = $('dateInput');
+  state.dateTextMode = !isTouchDevice_();
+  if (state.dateTextMode) {
+    di.setAttribute('type', 'text');
+    di.setAttribute('inputmode', 'numeric');
+    di.setAttribute('placeholder', 'dd/mm/yyyy');
+  } else {
+    if (state.limits.min) di.setAttribute('min', state.limits.min);
+    if (state.limits.max) di.setAttribute('max', state.limits.max);
+  }
+  var def = (dParam && /^\d{4}-\d{2}-\d{2}$/.test(dParam)) ? dParam : state.limits.today;
+  if (state.limits.min && def < state.limits.min) def = state.limits.min;
+  if (state.limits.max && def > state.limits.max) def = state.limits.max;
+  state.date = def; setDateField_(def);
+  updateDateLabel();
+  /* Desktop: attach the popup calendar to the date field (touch keeps native) */
+  if (state.dateTextMode) initDatePicker_();
+
+  sel.addEventListener('change', function(){ state.guide = (sel.value || '').trim(); updateGuideLink_(); loadDay(); });
+  di.addEventListener('change', applyDateField_);
+
+  // Day topic (global default for all cards)
+  var dt = $('dayTopic');
+  wireAutocomplete_(dt, dayTopicSuggestions);
+  dt.addEventListener('input', function(){ state.dayTopic = dt.value; updateProgress(); });
+  dt.addEventListener('change', function(){ state.dayTopic = dt.value; learnTopic(dt.value); render(); });
+
+  // Admin: day-level substitute (applies to all cards; per-card overrides win)
+  var dag = $('dayActualGuide');
+  if (dag) {
+    wireAutocomplete_(dag, function(){
+      var names = state.guides.slice();
+      if (state.dayActualGuide && names.indexOf(state.dayActualGuide) === -1) names.push(state.dayActualGuide);
+      return names;
+    });
+    dag.addEventListener('input', function(){ state.dayActualGuide = dag.value; updateProgress(); });
+    dag.addEventListener('change', function(){ state.dayActualGuide = dag.value; render(); });
+  }
+
+  // Admin: monthly export picker (defaults to previous month)
+  populateExportPicker_();
+  $('exportPanel').style.display = state.isAdmin ? '' : 'none';
+
+  await loadDay();
+  $('bootOverlay').classList.remove('show');
+}
+
+function bindStatic(){
+  $('saveBtn').addEventListener('click', saveAll);
+  $('gateForm').addEventListener('submit', function(ev){ ev.preventDefault(); tryUnlock_(); });
+  $('copyGuideLinkBtn').addEventListener('click', copyGuideLink_);
+  $('expBuildBtn').addEventListener('click', buildMonthTab_);
+  $('expXlsxBtn').addEventListener('click', downloadMonthXlsx_);
+  $('cancelExportBtn').addEventListener('click', function(){ pendingExport_ = null; closeDialog($('exportConfirmDialog')); });
+  $('confirmExportBtn').addEventListener('click', confirmReplaceMonthTab_);
+  $('cancelDeleteBtn').addEventListener('click', function(){ pendingDelete = 0; closeDialog($('deleteDialog')); });
+  $('confirmDeleteBtn').addEventListener('click', async function(){
+    var rn = pendingDelete; pendingDelete = 0;
+    closeDialog($('deleteDialog'));
+    if (!rn) return;
+    try {
+      await run('deleteReport', [rn, state.guide, state.date, state.isAdmin]);
+      toast('הדיווח נמחק');
+      await loadDay();
+    } catch(err){
+      toast('שגיאה במחיקה: ' + err.message, 4500);
+    }
+  });
+  // Single delegated listener (survives re-renders; no per-node binding)
+  $('cards').addEventListener('click', function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if (!t || !$('cards').contains(t)) return;
+    ev.preventDefault();
+    var i = Number(t.dataset.i);
+    var act = t.dataset.act;
+    var c = state.cards[i];
+    if (!c) return;
+    console.log('[journal] act=' + act + ' i=' + i);
+    if (act === 'yes') { c.held = 'כן'; }
+    if (act === 'no') { c.held = 'לא'; }
+    if (act === 'edit') { c.unlocked = true; }
+    if (act === 'remove') { state.cards.splice(i,1); }
+    if (act === 'delete-report') {
+      if (c.rowNumber && (canEditCard(c) || state.isAdmin)) askDelete(c.rowNumber, cardLabel(c));
+      return;
+    }
+    render();
+  });
+  $('addAdhoc').addEventListener('click', function(){
+    state.cards.push({
+      key: 'adhoc-new-' + Date.now(), status: 'open', tag: 'לא מתוכננת',
+      isAdhoc: true,
+      owner: state.guide,
+      base: { school:'', cls:'', start:'', end:'' },
+      actual: { school:'', cls:'', start:'', end:'' },
+      held: 'כן', topic: '', actualGuide: '', rowNumber: 0
+    });
+    render();
+  });
+}
+
+function updateDateLabel(){
+  $('dateInput').setAttribute('supporting-text', state.date ? fmtDateHebrew(state.date) : '');
+}
+
+/* ---------- load day ---------- */
+async function loadDay(){
+  var wrap = $('cards');
+  if (!state.guide || !state.date) {
+    $('loading').style.display = 'none';
+    wrap.style.display = 'none';
+    $('addAdhoc').style.display = 'none';
+    $('emptyState').style.display = 'none';
+    $('noGuideState').style.display = 'block';
+    updateProgress();
+    return;
+  }
+  $('loading').style.display = 'flex';
+  wrap.style.display = 'none'; $('emptyState').style.display = 'none'; $('addAdhoc').style.display = 'none';
+  $('noGuideState').style.display = 'none';
+  try {
+    var res = await run('getDayActivities', [state.guide, state.date]);
+    state.cards = (res.activities || []).map(function(a){
+      return {
+        key: a.key, status: a.status, tag: a.tag, isAdhoc: !!a.isAdhoc, isCover: !!a.isCover,
+        owner: a.owner || '',
+        base: a.base || {}, actual: a.actual || {},
+        held: (a.report && a.report.held) || '',
+        topic: (a.report && a.report.topic) || '',
+        actualGuide: (a.report && a.report.actualGuide) || '',
+        rowNumber: (a.report && a.report.rowNumber) || 0,
+        unlocked: false
+      };
+    });
+    $('loading').style.display = 'none';
+    render();
+  } catch(err){
+    $('loading').innerHTML = 'שגיאה בטעינה: ' + esc(err.message);
+  }
+}
+
+/* ---------- render ---------- */
+function isComplete(c){
+  if (c.held === 'לא') return !!(c.actual.school && c.actual.start);
+  if (c.held === 'כן') return !!((c.actual.school && c.actual.start) && effectiveTopic(c) && effectiveTopic(c).trim());
+  return false;
+}
+
+function updateProgress(){
+  /* Cover cards are read-only informational — excluded from progress & save */
+  var countable = state.cards.filter(function(c){ return !c.isCover; });
+  var total = countable.length;
+  var done = countable.filter(isComplete).length;
+  $('progress').textContent = 'הושלמו ' + done + ' מתוך ' + total;
+  $('progressBar').value = total ? (done / total) : 0;
+  var btn = $('saveBtn');
+  if (total > 0 && done === total && state.guide && state.date) btn.removeAttribute('disabled');
+  else btn.setAttribute('disabled', '');
+}
+
+function tagClass(tag){
+  if (!tag) return 'plan';
+  if (tag.indexOf('לא מתוכן') !== -1) return 'adhoc';
+  if (tag.indexOf('מילוי מקום') !== -1) return 'cover';
+  if (tag.indexOf('מחליף') !== -1) return 'cover';
+  if (tag.indexOf('נערך') !== -1) return 'edited';
+  if (tag.indexOf('דווח') !== -1) return 'done';
+  return 'plan';
+}
+
+/* Edit/delete allowed for: admin, own row without a substitute, or my own coverage */
+function canEditCard(c){
+  if (state.isAdmin) return true;
+  if (c.isCover) return false;
+  if (c.actualGuide && c.actualGuide !== c.owner) return false;
+  return c.owner === state.guide;
+}
+
+function fieldEl(kind, label, value, idx, fname, extra){
+  var f = document.createElement('md-outlined-text-field');
+  f.setAttribute('label', label);
+  if (kind) f.setAttribute('type', kind);
+  f.value = value || '';
+  f.dataset.f = fname;
+  f.dataset.i = String(idx);
+  if (extra && extra.id) f.id = extra.id;
+  return f;
+}
+
+function render(){
+  var wrap = $('cards');
+  wrap.innerHTML = '';
+  var ep = $('exportPanel');
+  if (ep) ep.style.display = state.isAdmin ? '' : 'none';
+  if (!state.guide || !state.date) { wrap.style.display='none'; $('noGuideState').style.display='block'; updateProgress(); return; }
+  wrap.style.display = 'flex';
+  $('noGuideState').style.display = 'none';
+  $('addAdhoc').style.display = 'flex';
+  $('emptyState').style.display = state.cards.length ? 'none' : 'block';
+
+  var dayOn = !!(state.dayTopic && state.dayTopic.trim());
+  var dag = $('dayActualGuide');
+  if (dag) {
+    /* Field and its autocomplete wrapper hide together (guides see neither) */
+    var dagWrap = dag.closest('.acb-wrap');
+    if (dagWrap) dagWrap.style.display = state.isAdmin ? '' : 'none';
+    dag.style.display = state.isAdmin ? '' : 'none';
+  }
+
+  state.cards.forEach(function(c, idx){
+    var locked = (c.status === 'locked' && !c.unlocked);
+    var card = document.createElement('div');
+    card.className = 'card' + (locked ? ' locked' : '');
+
+    var headTitle = c.isAdhoc
+      ? 'פעילות לא מתוכננת'
+      : esc(c.base.start||'') + ' - ' + esc(c.base.end||'') + ' • ' + esc(c.base.school||'') + ' • כיתה ' + esc(c.base.cls||'');
+    if (c.isAdhoc && c.actual.school) headTitle = esc(c.actual.start||'') + ' - ' + esc(c.actual.end||'') + ' • ' + esc(c.actual.school||'') + ' • כיתה ' + esc(c.actual.cls||'');
+
+    var head = document.createElement('div');
+    head.className = 'card-head';
+    var titleWrap = document.createElement('div');
+    var title = document.createElement('div');
+    title.className = 'card-title';
+    title.innerHTML = headTitle;
+    titleWrap.appendChild(title);
+    var pill = document.createElement('span');
+    var pillTag = locked ? c.tag : (c.isAdhoc ? 'לא מתוכננת' : 'מתוכננת');
+    pill.className = 'pill ' + tagClass(pillTag);
+    pill.textContent = pillTag;
+    head.appendChild(titleWrap);
+    head.appendChild(pill);
+    card.appendChild(head);
+
+    var body = document.createElement('div');
+    if (locked) body.className = 'lockable';
+
+    if (locked) {
+      var s1 = document.createElement('div');
+      s1.className = 'locked-summary';
+      // Substitute rows: name visible to admin only
+      var statusTxt = 'סטטוס: ' + (c.held === 'כן' ? 'התקיימה' : 'לא התקיימה') + (c.held === 'כן' ? ' | נושא: ' + c.topic : '');
+      if (c.actualGuide && c.actualGuide !== c.owner && state.isAdmin) statusTxt += ' | בוצע ע״י: ' + c.actualGuide;
+      s1.textContent = statusTxt;
+      var s2 = document.createElement('div');
+      s2.className = 'locked-summary hint';
+      s2.textContent = (c.actual.school||'') + ' • כיתה ' + (c.actual.cls||'') + ' • ' + (c.actual.start||'') + '-' + (c.actual.end||'');
+      body.appendChild(s1); body.appendChild(s2);
+      if (canEditCard(c)) {
+        var acts = document.createElement('div');
+        acts.className = 'locked-actions';
+        var eb = document.createElement('md-text-button');
+        eb.setAttribute('type', 'button');
+        eb.dataset.act = 'edit'; eb.dataset.i = String(idx);
+        eb.innerHTML = '<md-icon slot="icon"><span class="material-symbols-outlined">edit</span></md-icon>ערוך דיווח';
+        acts.appendChild(eb);
+        var db = document.createElement('md-text-button');
+        db.setAttribute('type', 'button');
+        db.dataset.act = 'delete-report'; db.dataset.i = String(idx);
+        db.style.setProperty('--md-text-button-label-text-color', 'var(--md-sys-color-error,#ba1a1a)');
+        db.innerHTML = '<md-icon slot="icon"><span class="material-symbols-outlined">delete</span></md-icon>מחק דיווח';
+        acts.appendChild(db);
+        body.appendChild(acts);
+      }
+    } else {
+      // Q + כן/לא
+      var q = document.createElement('div');
+      q.className = 'q';
+      q.textContent = 'האם הפעילות התקיימה?';
+      var yn = document.createElement('div');
+      yn.className = 'yn-row';
+      var by = document.createElement(c.held === 'כן' ? 'md-filled-button' : 'md-outlined-button');
+      by.setAttribute('type', 'button');
+      by.dataset.act = 'yes'; by.dataset.i = String(idx);
+      if (c.held === 'כן') by.classList.add('yn-yes-picked');
+      by.textContent = '✓ כן';
+      var bn = document.createElement(c.held === 'לא' ? 'md-filled-button' : 'md-outlined-button');
+      bn.setAttribute('type', 'button');
+      bn.dataset.act = 'no'; bn.dataset.i = String(idx);
+      if (c.held === 'לא') bn.classList.add('yn-no-picked');
+      bn.textContent = '✗ לא';
+      yn.appendChild(by); yn.appendChild(bn);
+      body.appendChild(q); body.appendChild(yn);
+
+      // Topic (only when כן and no day topic set)
+      if (c.held === 'כן' && !dayOn) {
+        var tw = document.createElement('div');
+        tw.className = 'field-gap';
+        var tf = fieldEl(null, 'נושא הפעילות *', c.topic, idx, 'topic', {id:'topic-'+idx});
+        tf.style.width = '100%';
+        tw.appendChild(tf);
+        body.appendChild(tw);
+        wireAutocomplete_(tf, cardTopicSuggestions);
+      } else if (c.held === 'כן' && dayOn) {
+        var dh = document.createElement('div');
+        dh.className = 'hint';
+        dh.style.marginTop = '8px';
+        dh.textContent = 'נושא היום: ' + state.dayTopic;
+        body.appendChild(dh);
+      }
+
+      // Admin-only: actual performing guide per slot (existing or one-time).
+      // Day-level substitute (dayActualGuide) is the default for every slot:
+      // shown as the field's value so it visibly applies, and a per-slot
+      // edit becomes an override (empty again = inherit from the day).
+      if (state.isAdmin) {
+        var dagVal = (state.dayActualGuide || '').trim();
+        var agLabel = dagVal
+          ? 'בוצע בפועל ע״י (מהיום: ' + dagVal + ')'
+          : 'בוצע בפועל ע״י (ריק = ' + (c.owner || state.guide) + ')';
+        var ag = document.createElement('div');
+        ag.className = 'field-gap';
+        var agf = fieldEl(null, agLabel, c.actualGuide || dagVal, idx, 'actualGuide', {id:'ag-'+idx});
+        agf.style.width = '100%';
+        ag.appendChild(agf);
+        body.appendChild(ag);
+        wireAutocomplete_(agf, function(){
+          var names = state.guides.slice();
+          if (dagVal && names.indexOf(dagVal) === -1) names.push(dagVal);
+          if (c.actualGuide && names.indexOf(c.actualGuide) === -1) names.push(c.actualGuide);
+          return names;
+        });
+      }
+
+      // Override accordion — hidden when held === 'לא'
+      if (c.held !== 'לא') {
+        var det = document.createElement('details');
+        det.className = 'override';
+        if (c.isAdhoc || overrideTouched(c)) det.setAttribute('open', '');
+        var sum = document.createElement('summary');
+        sum.innerHTML = '<span class="material-symbols-outlined">expand_more</span> שינוי פרטי שיבוץ (מיקום ושעות)';
+        det.appendChild(sum);
+        var grid = document.createElement('div');
+        grid.className = 'ov-grid';
+        var fs = fieldEl(null, 'בית ספר', c.actual.school, idx, 'school', {id:'school-'+idx});
+        var fc = fieldEl(null, 'כיתה', c.actual.cls, idx, 'cls', null);
+        var ft1 = fieldEl('time', 'שעת התחלה', c.actual.start, idx, 'start', null);
+        var ft2 = fieldEl('time', 'שעת סיום', c.actual.end, idx, 'end', null);
+        grid.appendChild(fs); grid.appendChild(fc); grid.appendChild(ft1); grid.appendChild(ft2);
+        det.appendChild(grid);
+        body.appendChild(det);
+        wireAutocomplete_(fs, state.schools);
+      }
+
+      if (c.isAdhoc && !c.rowNumber) {
+        var rm = document.createElement('md-text-button');
+        rm.setAttribute('type', 'button');
+        rm.dataset.act = 'remove'; rm.dataset.i = String(idx);
+        rm.style.marginTop = '8px';
+        rm.style.setProperty('--md-text-button-label-text-color', 'var(--md-sys-color-error)');
+        rm.textContent = 'הסר פעילות זו';
+        body.appendChild(rm);
+      } else if (!c.isAdhoc && c.status === 'locked') {
+        var h = document.createElement('div');
+        h.className = 'hint';
+        h.style.marginTop = '6px';
+        h.textContent = 'דיווח קיים — עריכה תדרוס את השורה המקורית בגיליון.';
+        body.appendChild(h);
+      }
+    }
+
+    card.appendChild(body);
+    wrap.appendChild(card);
+  });
+
+  // (card action buttons are handled by the delegated listener in bindStatic)
+  wrap.querySelectorAll('md-outlined-text-field[data-f]').forEach(function(inp){
+    inp.addEventListener('input', function(){
+      var i = Number(inp.dataset.i);
+      var f = inp.dataset.f;
+      var c = state.cards[i];
+      if (f === 'topic') c.topic = inp.value;
+      if (f === 'school') c.actual.school = inp.value;
+      if (f === 'cls') c.actual.cls = inp.value;
+      if (f === 'start') c.actual.start = inp.value;
+      if (f === 'end') c.actual.end = inp.value;
+      if (f === 'actualGuide') c.actualGuide = inp.value;
+      updateProgress();
+    });
+    inp.addEventListener('change', function(){
+      if (inp.dataset.f === 'topic') learnTopic(inp.value);
+      if (inp.dataset.f === 'actualGuide' && inp.value) learnTopic('');
+      updateProgress();
+    });
+  });
+
+  updateProgress();
+}
+
+function overrideTouched(c){
+  return (c.actual.school !== c.base.school) || (c.actual.cls !== c.base.cls) ||
+         (c.actual.start !== c.base.start) || (c.actual.end !== c.base.end);
+}
+
+/* ---------- save ---------- */
+async function saveAll(){
+  var btn = $('saveBtn');
+  if (btn.hasAttribute('disabled')) return;
+  btn.setAttribute('disabled', '');
+  var dag = ($('dayActualGuide') && $('dayActualGuide').value || '').trim();
+  var payload = {
+    guide: state.guide,
+    date: state.date,
+    admin: state.isAdmin,
+    items: state.cards.filter(function(c){ return !c.isCover; }).map(function(c){
+      // Per-card substitute wins; otherwise the day-level substitute
+      var ag = (c.actualGuide || '').trim() || dag;
+      return {
+        orig: c.isAdhoc ? { school:'', cls:'', start:'', end:'' }
+                        : { school: c.base.school, cls: c.base.cls, start: c.base.start, end: c.base.end },
+        actual: { school: c.actual.school, cls: c.actual.cls, start: c.actual.start, end: c.actual.end },
+        held: c.held, topic: effectiveTopic(c), actualGuide: ag, rowNumber: c.rowNumber
+      };
+    })
+  };
+  try {
+    $('bootOverlay').classList.add('show');
+    var res = await run('saveAllReports', [payload]);
+    toast('הדיווח נשמר בהצלחה (' + res.saved + ' פעילויות)');
+    await loadDay(); // re-lock cards from server
+  } catch(err){
+    toast('שגיאה בשמירה: ' + err.message + ' — הנתונים נשמרו בטופס', 4500);
+    updateProgress();
+  } finally {
+    $('bootOverlay').classList.remove('show');
+  }
+}
+</script>
+</body>
+</html>

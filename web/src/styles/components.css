@@ -1,0 +1,234 @@
+/* Cards, pills, forms, gate, dialogs — the app's visual language. */
+.card {
+  background: #f3f1f8;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.card.locked {
+  opacity: 0.9;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.card-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.pill.plan {
+  background: #d1e4ff;
+  color: #001d36;
+}
+
+.pill.done {
+  background: #d3f8cf;
+  color: #0d3900;
+}
+
+.pill.edited {
+  background: #ffeec4;
+  color: #5a4300;
+}
+
+.pill.adhoc {
+  background: #cdeeda;
+  color: #042100;
+}
+
+.pill.cover {
+  background: #ffe0e9;
+  color: #5c1136;
+}
+
+.pill.no {
+  background: #ffdad6;
+  color: #410002;
+}
+
+.q {
+  font-size: 14.5px;
+  font-weight: 500;
+  margin: 10px 0 8px;
+}
+
+.yn-row {
+  display: flex;
+  gap: 10px;
+}
+
+.yn-row button {
+  flex: 1;
+}
+
+button.yn-yes {
+  --mdc-filled-button-container-color: #d3f8cf;
+  --mdc-filled-button-label-text-color: #0d3900;
+}
+
+button.yn-no {
+  --mdc-filled-button-container-color: #ffdad6;
+  --mdc-filled-button-label-text-color: #410002;
+}
+
+.field-gap {
+  margin-top: 12px;
+}
+
+.ov-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+details.override {
+  margin-top: 12px;
+  border-top: 1px dashed #c4c6d0;
+  padding-top: 8px;
+}
+
+details.override summary {
+  cursor: pointer;
+  font-size: 13.5px;
+  color: #0061a4;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.locked-summary {
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+.locked-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.day-toolbar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.day-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.day-toolbar-actions > * {
+  flex: 1;
+  min-width: 180px;
+}
+
+.draft-badge {
+  font-size: 12px;
+  font-weight: 600;
+  background: #d3f8cf;
+  color: #0d3900;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #fdfcff;
+  display: flex;
+  justify-content: center;
+  padding: 48px 20px;
+}
+
+.gate-card {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+.gate-card h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.gate-error {
+  color: #ba1a1a;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.guide-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  background: #d1e4ff;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.guide-link .link-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: ltr;
+  text-align: left;
+}
+
+.compliance-summary {
+  margin-bottom: 10px;
+}
+
+.compliance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.compliance-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #ece6f0;
+}
+
+.compliance-row:hover {
+  background: #e3dced;
+}

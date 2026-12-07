@@ -1,0 +1,7 @@
+# Apps Script project — guide activity journal (יומן דיווח פעילות מדריכים)
+# Managed by clasp. Run `npx clasp push` to deploy.
+# The base-data spreadsheet is linked via Script Property SPREADSHEET_ID (see README.md) —
+# never commit spreadsheet IDs, deployment IDs, or account details to git.
+
+src/**/*.js
+!appsscript.json
