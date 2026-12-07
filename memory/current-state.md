@@ -2,19 +2,21 @@
 
 **Last updated:** 2026-12-07 (public-release security audit; staff PII removed)
 
-## Security cleanup (2026-12-07)
-- HEAD cleaned: the live gate password is gone from `memory/*`; the one-off
-  `web/scripts/export-env-for-vercel.cjs` (hardcoded password) was deleted;
-  `apply-sa-key.cjs` no longer invents a default password.
-- `ImportExample.xlsx` reduced to the header template; `ExportTemplate.gs`
-  regenerated without `MIVNE_ROWS` — the 68 real guide names are gone.
-  Local PII backup (never commit): `%TEMP%\opencode\ImportExample-PII-backup-2026-12-07.xlsx`.
-- **History still unsafe:** `6591cff`..`d8536c6` (already on GitHub) contain a
-  28 MB session log with the sheet ID, live `/exec` URL, gate password, and
-  Google OAuth access/refresh tokens; the password also appears in 32 old blobs.
-  Repo is private (1 collaborator, 0 forks). Plan: publish from a **new repo**
-  with cleaned history and delete the old repo.
-- Not rotated yet (user decision): gate password + clasp OAuth grant.
+## Repository hygiene (2026-12-07)
+- This repo is a **fresh single-commit export**; the old private development
+  repo is not published and is not referenced here.
+- The live gate password is not in git: it lives in the Apps Script
+  `GATE_PASSWORD` property and Vercel env `ADMIN_PASSWORD` only. The one-off
+  script that hardcoded it was deleted; `apply-sa-key.cjs` has no default.
+- `ImportExample.xlsx` holds only the import header row; `ExportTemplate.gs`
+  is generated from it (`EXPORT_HEADERS` only) — no staff names, no reference
+  data, no PII.
+- Identifiers (spreadsheet/script/deployment ids, service-account email,
+  owner/deployer emails, live URLs) live in local gitignored notes
+  (`memory/local/`) and env vars — never in tracked files.
+- Rotation status: gate password + clasp OAuth grant not rotated (user
+  decision, 2026-12-07); rotate before sharing this project with anyone who
+  had access to the old private repo.
 
 ## Live
 - **Apps Script app (production):** deployment **v47** (`gate password to Script
